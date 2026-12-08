@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/hero.png" alt="Paper cuts made with OneCut"></p>
+<p align="center"><img src="docs/hero-en.jpg" alt="Paper cuts made with OneCut"></p>
 
 <h1 align="center">OneCut · 一剪团花</h1>
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/hero.png" alt="用一剪团花做出来的剪纸"></p>
+<p align="center"><img src="docs/hero.jpg" alt="用一剪团花做出来的剪纸"></p>
 
 <h1 align="center">一剪团花 · OneCut</h1>
 
