@@ -1,79 +1,48 @@
-# 一剪团花（OneCut）
+<p align="center"><img src="docs/hero.png" alt="用一剪团花做出来的剪纸"></p>
 
-中文 | [English](README.en.md)
+<h1 align="center">一剪团花 · OneCut</h1>
 
-说一句想剪的东西，看一张红纸怎么折、怎么剪、怎么展开，再打印剪纸样自己剪。
+<p align="center">说一句想剪的东西，得到一张真的能剪出来的团花。</p>
 
-一剪团花把一句话（或一张照片）变成一张可以真的剪出来的中国团花剪纸：先演示折纸、下剪、展开的过程，再给出扇形剪纸样和可打印的 PDF。每张图样都会检查「能不能剪」：展开后是完整的一片，不会散。
+<p align="center">中文 · <a href="README.en.md">English</a></p>
 
-整个应用只有一个文件 `index.html`，不需要安装，也不需要服务器。
+---
 
-## 功能
+一张红纸，折几下，剪几刀，展开就是一朵花。
 
-- 一句话或一张照片生成团花图样，可选 2、3、4、6、8、12 瓣和简洁、适中、繁复三档
-- 折、剪、展三步动画演示
-- 扇形剪纸样和 A4 打印版 PDF
-- 案例库：十二生肖、十二星座、花鸟吉庆、圣诞节，共 48 张，点一下直接载入
-- 没有 AI 也能用：内置纹样会按关键词组合
-- 中文、英文两种界面，右上角切换（默认跟随浏览器语言）
+一剪团花替你把最难的那步想好：剪哪里。你只要说一句话，比如「年年有余」「送给妈妈的梅花」，它就演示给你看怎么折、怎么剪、怎么展开，再给你一张照着剪的纸样。
 
-## 怎么用
+<p align="center"><img src="docs/app-zh.png" alt="一剪团花界面" width="820"></p>
 
-### 一、直接打开
+## 三步
 
-下载或克隆本项目，用浏览器打开 `index.html`。这时案例库、内置纹样、打印都能用；要让 AI 来构思纹样，按下面任意一种方式配置。
+1. **说** 想剪什么，或者从案例库里挑一张
+2. **看** 红纸怎么折、怎么剪、怎么展开
+3. **印** 出纸样，照着剪
 
-### 二、配自己的接口
+每张图样都检查过：展开是完整的一片，不会散。
 
-点页面右上角的「AI 配置」，选「自己的密钥」，填三项：
+## 案例库
 
-| 项目 | 说明 |
-| --- | --- |
-| 接口地址 | OpenAI 兼容接口的地址，通常以 `/v1` 结尾，例如 `https://api.openai.com/v1` |
-| 密钥 | 服务商给你的接口密钥；本机模型可以留空 |
-| 模型名 | 服务商提供的模型名 |
+48 张现成的图样，点开就能剪：十二生肖、十二星座、花鸟吉庆、圣诞节。
 
-凡是兼容 OpenAI 对话接口（`/chat/completions`）的服务都可以，本机运行的模型也可以（地址以 `http://localhost` 开头）。上传照片需要模型支持看图。
+## 开始用
 
-**关于密钥**：代码里没有任何密钥。你填的密钥只保存在自己浏览器的本地存储里，只会发往你填写的接口地址。在公用电脑上不要勾选「记住密钥」，用完点「清除密钥」。
+下载本项目，用浏览器打开 `index.html`，就这样。不用安装任何东西。
 
-有些服务商不允许网页直接调用接口（浏览器会拦截跨域请求）。遇到「连不上接口」时，可以换一个允许网页调用的服务，或者自己架一个转发。
+案例库和打印马上能用。想让 AI 按你说的话来设计，点右上角「AI 配置」填自己的接口；或者把项目交给 Claude Code、Codex 这类工具，用它自带的 AI。
 
-### 三、用所在工具的内置 AI
+<details>
+<summary>给开发者</summary>
 
-把项目交给 Claude Code、Codex 这类编程助手，让它把页面接上自带的 AI，就不需要任何密钥。页面认两种接法：
+- 整个应用只有一个文件 `index.html`，没有构建步骤。
+- 「AI 配置」支持任何 OpenAI 兼容接口（`/chat/completions`）。密钥只存在使用者自己的浏览器里，代码里没有任何密钥。
+- 宿主工具可以提供 `window.OneCutAI(提示词, 图片)` 作为内置 AI，详见 [AGENTS.md](AGENTS.md)。
+- 案例库图样由 `tools/gallery/` 里的 Python 脚本生成：`pip install shapely numpy pillow opencv-python`，然后 `python3 build.py`。
+- 致谢：[jsPDF](https://github.com/parallax/jsPDF)（MIT）；Noto Serif SC、Noto Sans SC 字体与 Noto Color Emoji 轮廓（SIL OFL 1.1）。
 
-- 宿主提供 `window.claude`（例如在 Claude 里把 `index.html` 发布成 Artifact），页面直接可用。
-- 宿主提供一个函数 `window.OneCutAI(提示词, 图片或 null)`，返回 AI 的文字回答，页面就把它当作内置 AI。任何工具都可以这样接。
-
-具体做法见 `AGENTS.md`。
-
-## 项目结构
-
-```
-index.html          整个应用
-tools/gallery/      案例库图样的生成脚本（Python）
-AGENTS.md           给 Claude Code、Codex 等编程助手看的说明（CLAUDE.md 指向它）
-```
-
-### 重新生成案例库
-
-案例库的图样是用 Python 逐张构图后写进 `index.html` 的：
-
-```
-pip install shapely numpy pillow opencv-python
-cd tools/gallery
-python3 build.py
-```
-
-`dz.py`（生肖）、`dx.py`（星座）、`df.py`（花鸟吉庆）、`dc.py`（圣诞节）里每个函数是一张图样；`kit.py` 是公用的构图工具。
-
-## 致谢
-
-- 打印版 PDF 使用 [jsPDF](https://github.com/parallax/jsPDF)（MIT 许可）
-- 字体使用 Noto Serif SC 和 Noto Sans SC（SIL OFL 1.1 许可）
-- 生肖、星座等动物剪影由 Noto Color Emoji 的轮廓描摹简化而来（SIL OFL 1.1 许可）
+</details>
 
 ## 许可
 
-MIT，见 `LICENSE`。
+[MIT](LICENSE)
